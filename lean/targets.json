@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "63646f2d8dc6a2eceb748463d14b2ea2159e508a45787592ea32b5f002aeb4fb",
       "source": {
-        "revision": "e5bd8411b17cfc43287a2e83d474851131355dbc",
+        "revision": "ab923d0dafd382e7b533795e9fb3e34422441f73",
         "path": "README.md",
-        "sha256": "bdb3f394d105787416a259cde2bef696b52b75c0bebe25f800e77fff3cf0fc9d",
+        "sha256": "ca231eb5e44e7020be311d43d1e6bea692e9748d72b9df5291b1a66c5e4a9609",
         "authors": [
           "József Beck",
           "Tibor Fiala"
