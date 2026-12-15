@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "63646f2d8dc6a2eceb748463d14b2ea2159e508a45787592ea32b5f002aeb4fb",
-      "source": {
-        "revision": "ab923d0dafd382e7b533795e9fb3e34422441f73",
-        "path": "README.md",
-        "sha256": "ca231eb5e44e7020be311d43d1e6bea692e9748d72b9df5291b1a66c5e4a9609",
-        "authors": [
-          "József Beck",
-          "Tibor Fiala"
-        ],
-        "locator": "Beck and Fiala, Discrete Applied Mathematics 3(1), February 1981, pp. 1–8. Explicit restatement and attribution in Bansal and Jiang, arXiv:2508.03961v2, §1, printed p. 1, first paragraph under “The Beck-Fiala and Komlós Conjectures”, and reference [BF81].",
-        "prior_credit": "Beck and Fiala posed the conjecture and proved a linear discrepancy bound. Bansal and Jiang established the square-root bound above a degree threshold depending on the ground-set size. Guo, Fang, and Lu proved the full bound in September 2026 via the Komlós conjecture. Their paper credits the Odin Automatic AI Research Agent with discovering the proof. Karingula and Lovett gave an elementary simplification. Ercan subsequently improved the explicit existential bound. Guo, Fang, and Lu later gave a deterministic polynomial-time algorithm in the unit-cost real-RAM model."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a universal real constant \\(C>0\\) with the following property? For every finite ground set \\(U\\), every finite indexed family \\((S_i)_{i\\in I}\\) of subsets of \\(U\\), and every nonnegative integer \\(t\\) such that\n\\[\n\\#\\{i\\in I : x\\in S_i\\}\\le t \\qquad (x\\in U),\n\\]\nthere is a coloring \\(\\chi:U\\to\\{-1,1\\}\\) satisfying\n\\[\n\\left|\\sum_{x\\in S_i}\\chi(x)\\right|\\le C\\sqrt{t} \\qquad (i\\in I).\n\\]",
@@ -36,7 +23,44 @@
           "title": "Beck–Fiala 猜想",
           "value": "同一次二染色同时平衡有限集族的所有成员。偏差界只取决于每个元素允许出现的最多次数。形式化目标可核验这条统一上界的证明是否覆盖任意有限实例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m 为零时取全正一着色，逐行命题真空成立。n 为零时用空函数，每行空和为零。t 为零时任何非空成员都会使某元素至少出现一次，所以所有成员为空。",
+        "correspondence": {
+          "conclusion": "每个满足度约束的实例产生一个颜色函数，其每行签名和绝对值至多为 C 乘度上界的平方根。正实数 C 在实例量词之前选取。",
+          "correspondence": "对固定着色，所有行的不等式恰好等价于最大绝对行和的相同上界。有限个着色使最小值可取到。反过来，对矩阵逐行取一值所在的列集合复原集族。",
+          "definitions": "有限底集和指标集分别重标为 Fin n 和 Fin m。S i 给出第 i 行取值为一的列，颜色是逐元素取正一或负一的实函数。实数绝对值中的有限和等于该行的签名和。",
+          "hypotheses": "每个元素对应一列，筛选所有包含它的行指标并取基数，得到该列的非零项数。t 是任意自然数上界。相同的行在各自指标下计数。",
+          "reviewer": "site-review-MOtcpAZtonxRt8KoMnVBhc3_CFM9X5JDnS7kJA79BMk",
+          "scope": "同一常数覆盖任意有限规模、任意自然数度上界和重复行。实例只要求最后的离线着色。空行或空列情形由逐行条件和空和直接涵盖。",
+          "source_statement": "Bansal–Jiang v2 第 1 节印刷页 1 在 Beck–Fiala and Komlós 小标题下明确记载每点至多出现 k 次时偏差应为平方根量级，并用 [BF81] 归因于 1981 年原刊。"
+        },
+        "dependencies": "Mathlib 表示有限指标、筛选基数、实数绝对值和平方根。书面证明桥接使用 Guo–Fang–Lu v1 定理 1.1 与推论 1.2，以及关联矩阵的列范数计算和三个退化情形。",
+        "domains": "底集是 Fin n，成员指标为 Fin m，n、m、t 均是自然数。颜色值和常数均为实数，度上界 t 转为实数后进入 Real.sqrt。",
+        "evidence": {
+          "audit_sha256": "6aae3b8ce1019e9c9d76a6e9fbf64556b520115dfad22aa48c848fd4f7e286aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5a2d60833b89d3372a6f69aba18e27ca94a29c7767ada4161cfc51e9d7acbe0"
+        },
+        "nonvacuity": "以单元素及其单点成员、t 为一作例子，条件成立且所有着色的绝对偏差恰为一。这强制任何满足命题的 C 至少为一。",
+        "preparer": "site-publication-ab923d0dafd382e7b533795e9fb3e34422441f73",
+        "reviewer": "site-review-MOtcpAZtonxRt8KoMnVBhc3_CFM9X5JDnS7kJA79BMk",
+        "source_sha256": "ca231eb5e44e7020be311d43d1e6bea692e9748d72b9df5291b1a66c5e4a9609",
+        "target_digest": "63646f2d8dc6a2eceb748463d14b2ea2159e508a45787592ea32b5f002aeb4fb"
+      },
+      "source": {
+        "authors": [
+          "József Beck",
+          "Tibor Fiala"
+        ],
+        "locator": "Beck and Fiala, Discrete Applied Mathematics 3(1), February 1981, pp. 1–8. Explicit restatement and attribution in Bansal and Jiang, arXiv:2508.03961v2, §1, printed p. 1, first paragraph under “The Beck-Fiala and Komlós Conjectures”, and reference [BF81].",
+        "path": "README.md",
+        "prior_credit": "Beck and Fiala posed the conjecture and proved a linear discrepancy bound. Bansal and Jiang established the square-root bound above a degree threshold depending on the ground-set size. Guo, Fang, and Lu proved the full bound in September 2026 via the Komlós conjecture. Their paper credits the Odin Automatic AI Research Agent with discovering the proof. Karingula and Lovett gave an elementary simplification. Ercan subsequently improved the explicit existential bound. Guo, Fang, and Lu later gave a deterministic polynomial-time algorithm in the unit-cost real-RAM model.",
+        "revision": "ab923d0dafd382e7b533795e9fb3e34422441f73",
+        "sha256": "ca231eb5e44e7020be311d43d1e6bea692e9748d72b9df5291b1a66c5e4a9609"
+      },
+      "state": "ready",
+      "target_digest": "63646f2d8dc6a2eceb748463d14b2ea2159e508a45787592ea32b5f002aeb4fb"
     }
   }
 }

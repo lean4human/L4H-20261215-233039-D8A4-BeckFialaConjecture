@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "一个通用实常数 \\(C>0\\)",
+      "id": "constant",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ (n m t : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every finite indexed family \\((S_i)_{i\\in I}\\) of subsets of \\(U\\)",
+      "id": "family",
+      "lean_fragment": "∀ (n m t : ℕ) (S : Fin m → Finset (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\{i\\in I : x\\in S_i\\}\\le t \\qquad (x\\in U),",
+      "id": "degree",
+      "lean_fragment": "(∀ j, (Finset.univ.filter fun i => j ∈ S i).card ≤ t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "一种二染色 \\(\\chi:U\\to\\{-1,1\\}\\)",
+      "id": "signs",
+      "lean_fragment": "∃ χ : Fin n → ℝ, (∀ j, χ j = 1 ∨ χ j = -1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|\\sum_{x\\in S_i}\\chi(x)\\right|\\le C\\sqrt{t} \\qquad (i\\in I).",
+      "id": "sum",
+      "lean_fragment": "∀ i, |∑ j ∈ S i, χ j| ≤ C * Real.sqrt t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ground set \\(U\\) and the index set \\(I\\) may be empty.",
+      "id": "empty-index",
+      "lean_fragment": "∀ (n m t : ℕ) (S : Fin m → Finset (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equal subsets with different indices count separately in the degree bound.",
+      "id": "repeated-members",
+      "lean_fragment": "(Finset.univ.filter fun i => j ∈ S i).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "度上界 \\(t\\) 可以为零，也可以大于实际最大度。",
+      "id": "zero-and-upper-bound",
+      "lean_fragment": "∀ (n m t : ℕ) (S : Fin m → Finset (Fin n)),\n    (∀ j, (Finset.univ.filter fun i => j ∈ S i).card ≤ t) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab923d0dafd382e7b533795e9fb3e34422441f73",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target captures the original question as a single proposition. It asks for one constant across all finite indexed families and degree bounds, and one coloring per instance that simultaneously controls every set. Repeated members and empty systems are included.",
+      "credit": "József Beck and Tibor Fiala posed the square-root conjecture in 1981. Nikhil Bansal and Haotian Jiang explicitly attribute it to them and established the bound above a degree threshold that depends on the ground-set size. Shengtao Guo, Ethan X. Fang, and Junwei Lu gave a full written proof through Komlós vector balancing in September 2026 and credit the Odin Automatic AI Research Agent with discovering it. Sankeerth Rao Karingula and Shachar Lovett gave an elementary proof, and Eren Ercan sharpened the existential constant. The November 2026 revision of Guo, Fang, and Lu’s algorithm paper gives a deterministic polynomial-time construction in the unit-cost real-RAM model.",
+      "motivation": "Color the points of a finite ground set so that every member of a family of subsets has nearly equal numbers of the two colors. Each point can affect only a bounded number of members, so the question is how small the simultaneous imbalance can be in terms of that bound alone.",
+      "statement": "Does there exist a universal real constant \\(C>0\\) with the following property? For every finite ground set \\(U\\), every finite indexed family \\((S_i)_{i\\in I}\\) of subsets of \\(U\\), and every nonnegative integer \\(t\\) such that\n\\[\n\\#\\{i\\in I : x\\in S_i\\}\\le t \\qquad (x\\in U),\n\\]\nthere is a coloring \\(\\chi:U\\to\\{-1,1\\}\\) satisfying\n\\[\n\\left|\\sum_{x\\in S_i}\\chi(x)\\right|\\le C\\sqrt{t} \\qquad (i\\in I).\n\\]",
+      "title": "Beck–Fiala conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标以一个命题表达原问。它要求同一个常数覆盖所有有限带指标集族和度上界，并要求每个实例由同一次染色同时控制所有成员的偏差。重复成员和空系统也在范围内。",
+      "credit": "József Beck 和 Tibor Fiala 于 1981 年提出平方根猜想。Nikhil Bansal 和 Haotian Jiang 明确将猜想归于两位原作者，并在度上界达到一个依赖底集大小的门槛时证明了平方根界。Shengtao Guo、Ethan X. Fang 和 Junwei Lu 于 2026 年 9 月通过 Komlós 向量平衡给出完整书面证明，并将证明的发现归功于 Odin Automatic AI Research Agent。Sankeerth Rao Karingula 和 Shachar Lovett 给出初等证法，Eren Ercan 改进了存在性界的显式常数。Guo、Fang 和 Lu 的算法论文在 2026 年 11 月的修订版给出单位成本实数 RAM 模型下的确定性多项式时间构造。",
+      "motivation": "给有限底集的元素染两种颜色，尽量让集族的每个成员中两种颜色的元素数接近。每个元素只影响有限个成员，问题是能否只用这个次数的上界控制所有成员的偏差。",
+      "statement": "是否存在一个通用实常数 \\(C>0\\)，满足如下性质？给定任意有限底集 \\(U\\)、任意由 \\(U\\) 的子集组成的有限带指标集族 \\((S_i)_{i\\in I}\\)，以及任意非负整数 \\(t\\)，若\n\\[\n\\#\\{i\\in I : x\\in S_i\\}\\le t \\qquad (x\\in U),\n\\]\n则存在一种二染色 \\(\\chi:U\\to\\{-1,1\\}\\)，使得\n\\[\n\\left|\\sum_{x\\in S_i}\\chi(x)\\right|\\le C\\sqrt{t} \\qquad (i\\in I).\n\\]",
+      "title": "Beck–Fiala 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-233039-D8A4-BeckFialaConjecture",
+  "review_scope": {
+    "boundary_cases": "m 为零时取全正一着色，逐行命题真空成立。n 为零时用空函数，每行空和为零。t 为零时任何非空成员都会使某元素至少出现一次，所以所有成员为空。",
+    "correspondence": {
+      "conclusion": "每个满足度约束的实例产生一个颜色函数，其每行签名和绝对值至多为 C 乘度上界的平方根。正实数 C 在实例量词之前选取。",
+      "correspondence": "对固定着色，所有行的不等式恰好等价于最大绝对行和的相同上界。有限个着色使最小值可取到。反过来，对矩阵逐行取一值所在的列集合复原集族。",
+      "definitions": "有限底集和指标集分别重标为 Fin n 和 Fin m。S i 给出第 i 行取值为一的列，颜色是逐元素取正一或负一的实函数。实数绝对值中的有限和等于该行的签名和。",
+      "hypotheses": "每个元素对应一列，筛选所有包含它的行指标并取基数，得到该列的非零项数。t 是任意自然数上界。相同的行在各自指标下计数。",
+      "reviewer": "site-review-MOtcpAZtonxRt8KoMnVBhc3_CFM9X5JDnS7kJA79BMk",
+      "scope": "同一常数覆盖任意有限规模、任意自然数度上界和重复行。实例只要求最后的离线着色。空行或空列情形由逐行条件和空和直接涵盖。",
+      "source_statement": "Bansal–Jiang v2 第 1 节印刷页 1 在 Beck–Fiala and Komlós 小标题下明确记载每点至多出现 k 次时偏差应为平方根量级，并用 [BF81] 归因于 1981 年原刊。"
+    },
+    "dependencies": "Mathlib 表示有限指标、筛选基数、实数绝对值和平方根。书面证明桥接使用 Guo–Fang–Lu v1 定理 1.1 与推论 1.2，以及关联矩阵的列范数计算和三个退化情形。",
+    "domains": "底集是 Fin n，成员指标为 Fin m，n、m、t 均是自然数。颜色值和常数均为实数，度上界 t 转为实数后进入 Real.sqrt。",
+    "nonvacuity": "以单元素及其单点成员、t 为一作例子，条件成立且所有着色的绝对偏差恰为一。这强制任何满足命题的 C 至少为一。",
+    "preparer": "site-publication-ab923d0dafd382e7b533795e9fb3e34422441f73",
+    "reviewer": "site-review-MOtcpAZtonxRt8KoMnVBhc3_CFM9X5JDnS7kJA79BMk",
+    "source_sha256": "ca231eb5e44e7020be311d43d1e6bea692e9748d72b9df5291b1a66c5e4a9609",
+    "target_digest": "63646f2d8dc6a2eceb748463d14b2ea2159e508a45787592ea32b5f002aeb4fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "József Beck",
+      "Tibor Fiala"
+    ],
+    "locator": "Beck and Fiala, Discrete Applied Mathematics 3(1), February 1981, pp. 1–8. Explicit restatement and attribution in Bansal and Jiang, arXiv:2508.03961v2, §1, printed p. 1, first paragraph under “The Beck-Fiala and Komlós Conjectures”, and reference [BF81].",
+    "path": "README.md",
+    "prior_credit": "Beck and Fiala posed the conjecture and proved a linear discrepancy bound. Bansal and Jiang established the square-root bound above a degree threshold depending on the ground-set size. Guo, Fang, and Lu proved the full bound in September 2026 via the Komlós conjecture. Their paper credits the Odin Automatic AI Research Agent with discovering the proof. Karingula and Lovett gave an elementary simplification. Ercan subsequently improved the explicit existential bound. Guo, Fang, and Lu later gave a deterministic polynomial-time algorithm in the unit-cost real-RAM model.",
+    "revision": "ab923d0dafd382e7b533795e9fb3e34422441f73",
+    "sha256": "ca231eb5e44e7020be311d43d1e6bea692e9748d72b9df5291b1a66c5e4a9609"
+  },
+  "source_digest": "ca231eb5e44e7020be311d43d1e6bea692e9748d72b9df5291b1a66c5e4a9609",
+  "sources": {
+    "README.md": {
+      "sha256": "ca231eb5e44e7020be311d43d1e6bea692e9748d72b9df5291b1a66c5e4a9609"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nopen scoped BigOperators\n\n-- Adapted from Formal Conjectures' BeckFiala.beck_fiala_conjecture.\n/-- Beck–Fiala's square-root discrepancy bound for every finite indexed set system. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ∀ (n m t : ℕ) (S : Fin m → Finset (Fin n)),\n    (∀ j, (Finset.univ.filter fun i => j ∈ S i).card ≤ t) →\n    ∃ χ : Fin n → ℝ, (∀ j, χ j = 1 ∨ χ j = -1) ∧\n      ∀ i, |∑ j ∈ S i, χ j| ≤ C * Real.sqrt t\n",
+    "state": "preparing",
+    "target_digest": "63646f2d8dc6a2eceb748463d14b2ea2159e508a45787592ea32b5f002aeb4fb"
+  },
+  "target_id": "proposition"
+}
