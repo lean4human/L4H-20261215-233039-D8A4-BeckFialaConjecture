@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-233039-D8A4-BeckFialaConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "63646f2d8dc6a2eceb748463d14b2ea2159e508a45787592ea32b5f002aeb4fb",
+      "source": {
+        "revision": "e5bd8411b17cfc43287a2e83d474851131355dbc",
+        "path": "README.md",
+        "sha256": "bdb3f394d105787416a259cde2bef696b52b75c0bebe25f800e77fff3cf0fc9d",
+        "authors": [
+          "József Beck",
+          "Tibor Fiala"
+        ],
+        "locator": "Beck and Fiala, Discrete Applied Mathematics 3(1), February 1981, pp. 1–8. Explicit restatement and attribution in Bansal and Jiang, arXiv:2508.03961v2, §1, printed p. 1, first paragraph under “The Beck-Fiala and Komlós Conjectures”, and reference [BF81].",
+        "prior_credit": "Beck and Fiala posed the conjecture and proved a linear discrepancy bound. Bansal and Jiang established the square-root bound above a degree threshold depending on the ground-set size. Guo, Fang, and Lu proved the full bound in September 2026 via the Komlós conjecture. Their paper credits the Odin Automatic AI Research Agent with discovering the proof. Karingula and Lovett gave an elementary simplification. Ercan subsequently improved the explicit existential bound. Guo, Fang, and Lu later gave a deterministic polynomial-time algorithm in the unit-cost real-RAM model."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a universal real constant \\(C>0\\) with the following property? For every finite ground set \\(U\\), every finite indexed family \\((S_i)_{i\\in I}\\) of subsets of \\(U\\), and every nonnegative integer \\(t\\) such that\n\\[\n\\#\\{i\\in I : x\\in S_i\\}\\le t \\qquad (x\\in U),\n\\]\nthere is a coloring \\(\\chi:U\\to\\{-1,1\\}\\) satisfying\n\\[\n\\left|\\sum_{x\\in S_i}\\chi(x)\\right|\\le C\\sqrt{t} \\qquad (i\\in I).\n\\]",
+          "title": "Beck–Fiala conjecture",
+          "value": "A single two-coloring balances all members of a finite set system. The bound depends only on the greatest permitted number of sets containing any one element. The formal target lets a proof of this uniform bound be checked for every finite instance."
+        },
+        "zh": {
+          "statement": "是否存在一个通用实常数 \\(C>0\\)，满足如下性质？给定任意有限底集 \\(U\\)、任意由 \\(U\\) 的子集组成的有限带指标集族 \\((S_i)_{i\\in I}\\)，以及任意非负整数 \\(t\\)，若\n\\[\n\\#\\{i\\in I : x\\in S_i\\}\\le t \\qquad (x\\in U),\n\\]\n则存在一种二染色 \\(\\chi:U\\to\\{-1,1\\}\\)，使得\n\\[\n\\left|\\sum_{x\\in S_i}\\chi(x)\\right|\\le C\\sqrt{t} \\qquad (i\\in I).\n\\]",
+          "title": "Beck–Fiala 猜想",
+          "value": "同一次二染色同时平衡有限集族的所有成员。偏差界只取决于每个元素允许出现的最多次数。形式化目标可核验这条统一上界的证明是否覆盖任意有限实例。"
+        }
+      }
+    }
+  }
 }
