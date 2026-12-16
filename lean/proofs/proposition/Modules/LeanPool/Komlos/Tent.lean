@@ -66,7 +66,7 @@ lemma tent_add_one {M : ℕ} {j : ℤ} (h : |j| ≤ (M : ℤ)) : tent (M + 1) j 
   rw [tent_of_abs_le h, tent_of_abs_le (by omega)]
   grind
 
-lemma card_Icc_neg (M : ℕ) : #(Icc (-(M : ℤ)) M) = 2 * M + 1 := by
+lemma card_Icc_neg (M : ℕ) : (Icc (-(M : ℤ)) M).card = 2 * M + 1 := by
   simp only [Int.card_Icc]
   omega
 
